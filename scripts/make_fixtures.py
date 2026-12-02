@@ -244,6 +244,13 @@ def media() -> None:
     ff(put("tail", "fail", "cut_mid_note.flac"), "-f", "lavfi", "-i", f"aevalsrc='0.4*sin(2*PI*330*t)':s={sr}:d=3",
        "-c:a", "flac")
 
+    # 1 kHz sine at -6 dBFS (amplitude 0.5) is clean; the same tone at 1.5x
+    # amplitude clips hard against full scale when encoded to 16-bit FLAC.
+    ff(put("audio-clipping", "pass", "tone_minus6_dbfs.flac"), "-f", "lavfi", "-i",
+       f"aevalsrc='0.5*sin(2*PI*1000*t)':s={sr}:d=2", "-c:a", "flac")
+    ff(put("audio-clipping", "fail", "tone_clipped.flac"), "-f", "lavfi", "-i",
+       f"aevalsrc='1.5*sin(2*PI*1000*t)':s={sr}:d=2", "-c:a", "flac")
+
     vid = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "35", "-preset", "veryslow", "-an"]
     ff(put("freeze", "pass", "moving_test_pattern.mp4"), "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=4", *vid)
     ff(put("freeze", "fail", "still_frame_4s.mp4"), "-f", "lavfi", "-i", "color=c=gray:s=64x64:r=10:d=4", *vid)
