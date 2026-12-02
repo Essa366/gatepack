@@ -44,6 +44,7 @@ Add `--json` for machine-readable output.
 | [`freeze`](docs/gates/freeze.md) | picture that stops changing | heuristic, measured with [freezedetect](https://ffmpeg.org/ffmpeg-filters.html#freezedetect) |
 | [`loudness`](docs/gates/loudness.md) | integrated LUFS and true peak for streaming, podcast or broadcast | [Spotify](https://support.spotify.com/us/artists/article/loudness-normalization/), [Apple Podcasts](https://podcasters.apple.com/support/893-audio-requirements), [EBU R 128](https://tech.ebu.ch/publications/r128) |
 | [`tail`](docs/gates/tail.md) | ending cut off mid-sound, audio longer or shorter than the picture | heuristic |
+| [`audio-clipping`](docs/gates/audio-clipping.md) | digital clipping: samples at full scale | heuristic, measured with [astats](https://ffmpeg.org/ffmpeg-filters.html#astats-1) |
 
 Every finding says where it comes from: `platform-rule` (a platform's help page), `standard`
 (a published standard), or `heuristic` (a threshold we chose and document, which you can change).
