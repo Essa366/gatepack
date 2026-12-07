@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -154,3 +155,28 @@ def test_cover_without_dpi_says_size_unverified(tmp_path):
     Image.new("RGB", (500, 370), (230, 230, 230)).save(f)
     r = gatepack.check("kdp-cover-safezone", str(f), trim="6x9")
     assert "size-unverified" in codes(r)
+
+
+BLACK_FRAMES = Path(__file__).parent / "fixtures" / "black-frames"
+
+
+def test_black_frames_option_validation():
+    f = str(BLACK_FRAMES / "pass" / "moving_test_pattern.mp4")
+    for bad in ({"min_black": 0}, {"min_black": -1}, {"picture_threshold": 0},
+                {"picture_threshold": 1.5}, {"pixel_threshold": -0.1}, {"pixel_threshold": 2}):
+        assert gatepack.check("black-frames", f, **bad).status == "ERROR"
+
+
+def test_black_frames_min_black_option_moves_the_line():
+    f = str(BLACK_FRAMES / "fail" / "black_start_1s.mp4")
+    assert gatepack.check("black-frames", f).status == "FAIL"
+    # A 1 s black start is under a 2 s limit, so it passes there.
+    assert gatepack.check("black-frames", f, min_black=2.0).status == "PASS"
+
+
+def test_black_frames_all_black_names_the_whole_video():
+    r = gatepack.check("black-frames", str(BLACK_FRAMES / "fail" / "all_black_3s.mp4"))
+    assert r.status == "FAIL"
+    assert "black-frames" in codes(r)
+    assert "the whole video" in r.findings[0].message
+    assert r.findings[0].basis == "heuristic"

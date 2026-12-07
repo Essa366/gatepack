@@ -248,6 +248,16 @@ def media() -> None:
     ff(put("freeze", "pass", "moving_test_pattern.mp4"), "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=4", *vid)
     ff(put("freeze", "fail", "still_frame_4s.mp4"), "-f", "lavfi", "-i", "color=c=gray:s=64x64:r=10:d=4", *vid)
 
+    ff(put("black-frames", "pass", "moving_test_pattern.mp4"), "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=3", *vid)
+    ff(put("black-frames", "fail", "black_start_1s.mp4"), "-f", "lavfi", "-i", "color=c=black:s=64x64:r=10:d=1",
+       "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=2",
+       "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0", *vid)
+    ff(put("black-frames", "fail", "black_middle_2s.mp4"), "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=1",
+       "-f", "lavfi", "-i", "color=c=black:s=64x64:r=10:d=2",
+       "-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=1",
+       "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", *vid)
+    ff(put("black-frames", "fail", "all_black_3s.mp4"), "-f", "lavfi", "-i", "color=c=black:s=64x64:r=10:d=3", *vid)
+
 
 GROUPS = {"metadata": metadata, "pagecount": pagecount, "covers": covers, "epub": epubs, "media": media}
 

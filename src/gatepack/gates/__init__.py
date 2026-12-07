@@ -12,6 +12,7 @@ GATE_MODULES = (
     "epub",
     "dead_air",
     "freeze",
+    "black_frames",
     "loudness",
     "tail",
 )

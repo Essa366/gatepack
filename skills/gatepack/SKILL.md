@@ -30,7 +30,7 @@ Audio and video gates need `ffmpeg` and `ffprobe` on PATH. Run `gatepack list` t
 | Paperback or hardcover interior PDF | `gatepack check kdp-pagecount interior.pdf --trim 6x9 [--format hardcover] --json` |
 | Full wrap cover | `gatepack check kdp-cover-safezone cover.png --trim 6x9 --pages N --json` (hardcover: `--format hardcover --spine IN`) |
 | EPUB | `gatepack check epub book.epub --author "Name on the cover" --json` |
-| Video or audio for social platforms | run `dead-air`, `freeze`, `loudness` and `tail` on the file |
+| Video or audio for social platforms | run `black-frames`, `dead-air`, `freeze`, `loudness` and `tail` on the file |
 | Podcast episode | `gatepack check loudness ep.mp3 --profile podcast --json` and `dead-air` |
 
 ## How to act on the result
